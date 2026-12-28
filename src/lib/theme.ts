@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers'
 import { COOKIE_NAMES } from '@/lib/cookies'
 
-export type ThemeName = 'light' | 'dark' | 'black' | string
+export type ThemeName = 'system' | 'light' | 'dark' | 'black' | string
 
 const DEFAULT_THEME: ThemeName = 'dark'
 

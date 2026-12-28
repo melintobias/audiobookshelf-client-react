@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   try {
     const { theme } = await request.json()
 
-    const availableThemes = ['light', 'dark', 'black']
+    const availableThemes = ['system', 'light', 'dark', 'black']
     if (!theme || typeof theme !== 'string' || !availableThemes.includes(theme)) {
       return NextResponse.json({ error: 'Invalid theme parameter' }, { status: 400 })
     }

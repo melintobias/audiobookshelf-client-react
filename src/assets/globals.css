@@ -23,6 +23,17 @@
 @custom-variant max-md (@media (max-width: 47.99rem), @media (orientation: landscape) and (max-height: theme(--compact-landscape-max-height)));
 /* Touch devices: no hover, or an imprecise pointer. Must match 'coarse-pointer' in src/hooks/useMediaQuery.ts. */
 @custom-variant coarse-pointer (@media (hover: none), @media (pointer: coarse));
+/* Light colors: the light theme, or the system theme on a device that prefers light. Used in themes.css. */
+@custom-variant theme-light {
+  &.theme-light {
+    @slot;
+  }
+  @media (prefers-color-scheme: light) {
+    &.theme-system {
+      @slot;
+    }
+  }
+}
 
 :root {
   --header-height: 64px;
